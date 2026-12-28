@@ -1,0 +1,267 @@
+/* ======================== CSS Variables ======================== */
+:root {
+  --primary: #e76f66;
+  --primary-hover: #d55a51;
+  --bg: #f7f4f2;
+  --card: #ffffff;
+  --text: #333333;
+  --muted: #666666;
+  --accent: #4a90e2;
+  --success: #68d391;
+}
+
+/* ======================== Base Styles ======================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ======================== Layout ======================== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primary), #d55a51);
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.hero .btn-primary {
+  display: inline-block;
+  background: #fff;
+  color: var(--primary);
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.hero .btn-primary:hover {
+  background: #ffe8e6;
+  transform: translateY(-2px);
+}
+
+/* Form Card */
+.card {
+  background: var(--card);
+  padding: 30px;
+  margin-top: -120px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border-radius: 12px;
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Interest tags */
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.interest-tags label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.interest-tags input {
+  margin: 0;
+}
+
+/* Goal / Vibe selects – keep width reasonable */
+.form-group.select-wide select {
+  max-width: 100%;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  align-items: center;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+/* ======================== Results Styles ======================== */
+#results { padding: 40px 0; }
+
+.matches-grid {
+  display: grid;
+  grid-template-repeat: auto-fill minmax(260px, 1fr);
+  gap: 20px;
+}
+
+.match-card {
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.match-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.compat-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.match-card h3 {
+  font-size: 1.3rem;
+  margin: 12px 12px 4px;
+  color: var(--text);
+}
+
+.match-card .meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.shared-interests {
+  margin: 12px 12px 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.shared-interests strong {
+  color: var(--primary);
+}
+
+.wy-matched {
+  margin: 8px 12px 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.wy-matched strong {
+  color: var(--primary);
+}
+
+/* Connect button */
+.connect-btn {
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin: 12px 12px 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.connect-btn:hover {
+  background: #357abd;
+}
+
+/* ======================== Responsive ======================== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2rem; }
+  .hero p { font-size: 1rem; }
+  .actions { flex-direction: column; gap: 12px; }
+  .btn-primary, .btn-secondary { width: 100%; }
+}

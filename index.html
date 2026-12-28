@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SparkMatch – Find Your Compatible Partner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================== Hero Section ======================== -->
+  <header class="hero">
+    <div class="container">
+      <h1>SparkMatch</h1>
+      <p>Discover meaningful connections with people who share your interests, values, and vibe. Our smart matching algorithm scores compatibility based on what matters most to you.</p>
+      <a href="#prefsForm" class="btn-primary">Find My Match</a>
+    </div>
+  </header>
+
+  <!-- ======================== Preferences Form ======================== -->
+  <main class="container">
+    <section id="prefsForm" class="card">
+      <h2>Tell us who you are</h2>
+      <form id="profileForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="18" max="100" required placeholder="Your age">
+        </div>
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="any">Any</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="non-binary">Non-binary</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="city">City / Location</label>
+          <input type="text" id="city" name="city" required placeholder="Your city">
+        </div>
+
+        <h3>Who you're looking for</h3>
+        <div class="form-group">
+          <label for="prefGender">Preferred gender</label>
+          <select id="prefGender" name="prefGender">
+            <option value="any">Any</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="non-binary">Non-binary</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ageMin">Minimum age</label>
+          <input type="number" id="ageMin" name="ageMin" min="18" max="100" placeholder="e.g., 25">
+        </div>
+        <div class="form-group">
+          <label for="ageMax">Maximum age</label>
+          <input type="number" id="ageMax" name="ageMax" min="18" max="100" placeholder="e.g., 40">
+        </div>
+        <div class="form-group">
+          <label for="goal">Relationship goal</label>
+          <select id="goal" name="goal" required>
+            <option value="any">Any</option>
+            <option value="serious">Serious relationship</option>
+            <option value="casual">Casual dating</option>
+            <option value="friendship">Friendship first</option>
+          </select>
+        </div>
+
+        <h3>Interests (select what you love)</h3>
+        <div class="interest-tags">
+          <label><input type="checkbox" name="interest" value="Music"> Music</label>
+          <label><input type="checkbox" name="interest" value="Gaming"> Gaming</label>
+          <label><input type="checkbox" name="interest" value="Travel"> Travel</label>
+          <label><input type="checkbox" name="interest" value="Fitness"> Fitness</label>
+          <label><input type="checkbox" name="interest" value="Movies"> Movies</label>
+          <label><input type="checkbox" name="interest" value="Food"> Food</label>
+          <label><input type="checkbox" name="interest" value="Tech"> Tech</label>
+          <label><input type="checkbox" name="interest" value="Reading"> Reading</label>
+        </div>
+
+        <h3>Personality vibe / values</h3>
+        <div class="form-group">
+          <select id="vibe" name="vibe" required>
+            <option value="any">Any</option>
+            <option value="introvert">Introvert</option>
+            <option value="ambivert">Ambivert</option>
+            <option value="extrovert">Extrovert</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bio">Short bio (optional)</label>
+          <textarea id="bio" name="bio" rows="3" placeholder="A few words about yourself..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Show My Matches</button>
+          <button type="button" id="retakeBtn" class="btn-secondary" style="display:none;">Retake / Edit Preferences</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ======================== Results Section ======================== -->
+  <section id="results" class="container" style="display:none;">
+    <h2>Your Top Matches</h2>
+    <div id="matchesGrid" class="matches-grid"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 SparkMatch. Made with ❤️ using HTML, CSS, and vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
