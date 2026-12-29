@@ -230,18 +230,15 @@ function computeCompatibility(user, partner) {
   }
 
   // 2️⃣ Age range
+  const minOk = user.ageMin === null || partner.age >= user.ageMin;
+  const maxOk = user.ageMax === null || partner.age <= user.ageMax;
+
   if (user.ageMin === null && user.ageMax === null) {
-    // user didn't specify a range → full points
-    points += 20;
-  } else {
-    if (user.ageMin !== null && user.ageMax !== null && partner.age >= user.ageMin && partner.age <= user.ageMax) {
-      points += 20;
-    } else if (user.ageMin !== null && partner.age >= user.ageMin && partner.age <= 100) {
-      // only min specified and partner above min (simple)
-      points += 10;
-    } else if (user.ageMax !== null && partner.age <= user.ageMax) {
-      points += 10;
-    }
+  points += 20;
+  } else if (minOk && maxOk) {
+  points += 20;
+  } else if (minOk || maxOk) {
+  points += 10;
   }
 
   // 3️⃣ Relationship goal match
@@ -344,10 +341,22 @@ function findMatches() {
   saveUserProfile(user);
 
   // Compute score for every partner
-  const results = partnerDatabase.map(partner => {
-    const score = computeCompatibility(user, partner);
-    return { ...partner, score };
-  });
+const eligible = partnerDatabase.filter((partner) => {
+  const minOk = user.ageMin === null || partner.age >= user.ageMin;
+  const maxOk = user.ageMax === null || partner.age <= user.ageMax;
+  return minOk && maxOk;
+});
+
+const pool = eligible.length > 0 ? eligible : partnerDatabase;
+const results = pool.map((partner) => ({
+  ...partner,
+  score: computeCompatibility(user, partner),
+}));
+
+  //const results = partnerDatabase.map(partner => {
+   // const score = computeCompatibility(user, partner);
+    //return { ...partner, score };
+  //});
 
   // Sort descending by score
   results.sort((a, b) => b.score - a.score);
